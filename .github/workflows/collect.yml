@@ -1,8 +1,7 @@
 name: collect
 
+# Moved to qgiraux/paris-metro-rer-stats: no schedule any more, manual runs only.
 on:
-  schedule:
-    - cron: "*/5 * * * *"   # GitHub runs this "about" every 5 min; runs can be delayed or skipped when busy
   workflow_dispatch:
 
 permissions:
@@ -51,6 +50,11 @@ jobs:
           python collector/disruptions.py --data-dir data-branch
           python collector/build_summary.py --data-dir data-branch
 
+      # Hand the in-flight state over to the new repo (picked up there on its first run).
+      - name: Export state for migration
+        if: always()
+        run: mkdir -p data-branch/_migration && cp state/state.json data-branch/_migration/state.json && ls -l data-branch/_migration
+
       - name: Save state
         if: always()
         uses: actions/cache/save@v4
@@ -59,6 +63,7 @@ jobs:
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Commit stats
+        if: always()
         working-directory: data-branch
         run: |
           git add -A

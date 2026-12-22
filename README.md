@@ -1,3 +1,5 @@
+> **This project moved to [qgiraux/paris-metro-rer-stats](https://github.com/qgiraux/paris-metro-rer-stats)** — site: https://qgiraux.github.io/paris-metro-rer-stats/. This repo is no longer updated.
+
 # RATP punctuality, measured
 
 Independent punctuality stats for Paris metro and RER lines, computed from Île-de-France Mobilités' live data (PRIM) instead of the official monthly reports.
